@@ -6,6 +6,7 @@ A beginner-friendly starter project for an Arduino-based smart ventilation syste
 - `arduino/sketch.ino`: Arduino Uno firmware for TMP36, push button and PWM fan-driver control.
 - `arduino/diagram.json`: Wokwi circuit definition.
 - `python/main.py`: Python entry point (local simulation or physical Arduino serial mode).
+- `python/app.py`: Gradio web dashboard for interactive control, simulation, plotting, and serial capture.
 - `python/sensor_fusion.py`: combines temperature and button state into a fan command.
 - `python/data_processing.py`: parses telemetry and saves CSV data.
 - `python/visualization.py`: plots temperature and fan response.
@@ -62,6 +63,15 @@ If PowerShell blocks activation:
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\.venv\Scripts\Activate.ps1
 ```
+
+## Run Gradio web interface
+From the project root:
+
+```powershell
+python python\app.py
+```
+
+Open the local URL printed in the terminal (for example `http://127.0.0.1:7860`) to interactively test temperature/button fusion rules, run batch simulations, inspect plots/logs, or connect to a physical Arduino over USB serial.
 
 ## Run Python demonstration mode
 From the project root (the folder containing `requirements.txt`):

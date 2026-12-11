@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "author": "Smart Ventilation System",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-tmp36",
+      "id": "temp1",
+      "top": -140,
+      "left": -190,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "button1",
+      "top": 110,
+      "left": -190,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-dc-motor",
+      "id": "motor1",
+      "top": 0,
+      "left": 330,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-npn-transistor",
+      "id": "transistor1",
+      "top": 170,
+      "left": 170,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "resistor1",
+      "top": 160,
+      "left": 50,
+      "attrs": {
+        "value": "1k"
+      }
+    },
+    {
+      "type": "wokwi-diode",
+      "id": "diode1",
+      "top": 100,
+      "left": 330,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [
+      "uno:5V",
+      "temp1:VCC",
+      "red",
+      []
+    ],
+    [
+      "uno:GND.1",
+      "temp1:GND",
+      "black",
+      []
+    ],
+    [
+      "uno:A0",
+      "temp1:OUT",
+      "green",
+      []
+    ],
+    [
+      "uno:2",
+      "button1:1.l",
+      "blue",
+      []
+    ],
+    [
+      "uno:GND.2",
+      "button1:2.l",
+      "black",
+      []
+    ],
+    [
+      "uno:9",
+      "resistor1:1",
+      "orange",
+      []
+    ],
+    [
+      "resistor1:2",
+      "transistor1:B",
+      "orange",
+      []
+    ],
+    [
+      "transistor1:E",
+      "uno:GND.3",
+      "black",
+      []
+    ],
+    [
+      "uno:5V",
+      "motor1:1",
+      "red",
+      []
+    ],
+    [
+      "motor1:2",
+      "transistor1:C",
+      "purple",
+      []
+    ],
+    [
+      "diode1:A",
+      "motor1:2",
+      "green",
+      []
+    ],
+    [
+      "diode1:C",
+      "motor1:1",
+      "red",
+      []
+    ]
+  ],
+  "dependencies": {}
+}
